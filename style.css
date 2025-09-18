@@ -1,0 +1,60 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #504e4e;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 85%;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    border-radius: 20px 20px 20px 20px;
+}
+
+#dino {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 50px;
+    background-color: #ab25c6;
+    transition: left -0.5s ease-in-out; /* Cambio de -0.5s a 0.5s */
+}
+
+.ball {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    border-radius: 50%;
+    animation: fall 3s linear infinite, bounce 1.1s alternate infinite ease-in-out;
+}
+
+@keyframes fall {
+    0% { top: -20px; }
+    100% { top: 100%; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+#game-over-message {
+    display: none;
+    color:rgb(198, 95, 95);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
